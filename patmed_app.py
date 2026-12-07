@@ -13,6 +13,7 @@ from rdkit.Chem.Draw import rdMolDraw2D
 from PIL import Image
 import pandas as pd
 from model_integration import predicted_toxicity
+from patmed_app_info import render_model_info
 import matplotlib.pyplot as plt
 import numpy as np
 from rdkit.Chem import Descriptors, Lipinski
@@ -215,27 +216,27 @@ def main_page():
             st.write("NN MLP - Neural Network Multi-layered Perceptron.")
             if st.button("Więcej informacji", key=0):
                 st.session_state["info tab"] = "NN MLP"
-                st.switch_page("patmed_app_info.py")
+                st.switch_page(info_page)
             st.divider()
             st.write("RF1 - Model Lasu Losowego (Random Forest).")
             if st.button("Więcej informacji", key=1):
                 st.session_state["info tab"] = "RF1"
-                st.switch_page("patmed_app_info.py")
+                st.switch_page(info_page)
             st.divider()
             st.write("XGB1 - Model XGBoost 1.")
             if st.button("Więcej informacji", key=2):
                 st.session_state["info tab"] = "XGB1"
-                st.switch_page("patmed_app_info.py")
+                st.switch_page(info_page)
             st.divider()
             st.write("XGB2 - Model XGBoost 2.")
             if st.button("Więcej informacji", key=3):
                 st.session_state["info tab"] = "XGB2"
-                st.switch_page("patmed_app_info.py")
+                st.switch_page(info_page)
             st.divider()
             st.write("RDKit Ensamble.")
             if st.button("Więcej informacji", key=4):
                 st.session_state["info tab"] = "RDKit"
-                st.switch_page("patmed_app_info.py")
+                st.switch_page(info_page)
         
     # --- Wprowadzanie danych ---
     with tab_pred:
@@ -770,5 +771,13 @@ def main_page():
                                         st.subheader("UMAP")
                                         interactive_plot(umap_emb, "Przestrzeń Chemiczna — UMAP", "UMAP 1", "UMAP 2")
 
-pg = st.navigation([main_page, "patmed_app_info.py"], position="hidden")
+def model_info_page():
+    if st.button("Wróć do predykcji"):
+        st.switch_page(prediction_page)
+    render_model_info()
+
+
+prediction_page = st.Page(main_page, default=True)
+info_page = st.Page(model_info_page, title="Informacje o modelach", url_path="patmed_app_info")
+pg = st.navigation([prediction_page, info_page], position="hidden")
 pg.run()
